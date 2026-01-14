@@ -1,4 +1,5 @@
 @restaurantId = 038b1367-b6f4-4fbb-a93f-ae55b3bd2a31
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjFkYzk5YmM3LTJhMjQtNDg0MC1iNDRlLTU4MzE1Mzk2ZTZlNiIsImVtYWlsIjoibGVwZXRpdGJpc3Ryb0BnbWFpbC5jb20iLCJvd25lck5hbWUiOiJJc2FiZWxsZSBEdXBvbnQiLCJuYW1lIjoiTGUgUGV0aXQgQmlzdHJvIiwiZm9vZFR5cGVzIjpbIkZyZW5jaCIsIlNlYWZvb2QiXSwiaWF0IjoxNzY4MzgyODU1LCJleHAiOjE3Njg0NjkyNTV9.WaxanyefzbsAbvSeBn5-fnsP0YGoU_lzMShC7TEa8zs
 ### Register Restaurant
 POST http://localhost:8000/api/v1/admin/restaurants
 Content-Type: application/json
@@ -29,7 +30,7 @@ Content-Type: application/json
   "password": "qwerty"
 }
 
-@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjFkYzk5YmM3LTJhMjQtNDg0MC1iNDRlLTU4MzE1Mzk2ZTZlNiIsImVtYWlsIjoibGVwZXRpdGJpc3Ryb0BnbWFpbC5jb20iLCJvd25lck5hbWUiOiJJc2FiZWxsZSBEdXBvbnQiLCJuYW1lIjoiTGUgUGV0aXQgQmlzdHJvIiwiZm9vZFR5cGVzIjpbIkZyZW5jaCIsIlNlYWZvb2QiXSwiaWF0IjoxNzY4MzgyODU1LCJleHAiOjE3Njg0NjkyNTV9.WaxanyefzbsAbvSeBn5-fnsP0YGoU_lzMShC7TEa8zs
+
 
 ### Get Profile
 GET http://localhost:8000/api/v1/restaurant/profile

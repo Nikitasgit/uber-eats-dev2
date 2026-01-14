@@ -1,3 +1,4 @@
+
 export interface CreateRestaurantInputs {
   name: string;
   ownerName: string;
@@ -20,7 +21,6 @@ export interface RestaurantPayload {
   ownerName: string;
   name: string;
   foodTypes: string[];
-  
 }
 
 export interface EditRestaurantInputs {
