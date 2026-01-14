@@ -1,0 +1,94 @@
+@restaurantId = 038b1367-b6f4-4fbb-a93f-ae55b3bd2a31
+### Register Restaurant
+POST http://localhost:8000/api/v1/admin/restaurants
+Content-Type: application/json
+
+{
+    "name": "La Boucherie de Damien",
+    "ownerName": "Jean-Pierre",
+    "foodTypes": ["Pizza", "Burger", "French"],
+    "postalcode": "75001",
+    "address": "Rue de la paix",
+    "phone": "0612345678",
+    "email": "damien@gmail.com",
+    "password": "123456"
+}
+
+### Get Restaurants
+GET http://localhost:8000/api/v1/admin/restaurants
+
+### Get Restaurant By ID
+GET http://localhost:8000/api/v1/admin/restaurants/{{restaurantId}}
+
+### Login
+POST http://localhost:8000/api/v1/restaurant/login
+Content-Type: application/json
+
+{
+  "email": "lepetitbistro@gmail.com",
+  "password": "qwerty"
+}
+
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjFkYzk5YmM3LTJhMjQtNDg0MC1iNDRlLTU4MzE1Mzk2ZTZlNiIsImVtYWlsIjoibGVwZXRpdGJpc3Ryb0BnbWFpbC5jb20iLCJvd25lck5hbWUiOiJJc2FiZWxsZSBEdXBvbnQiLCJuYW1lIjoiTGUgUGV0aXQgQmlzdHJvIiwiZm9vZFR5cGVzIjpbIkZyZW5jaCIsIlNlYWZvb2QiXSwiaWF0IjoxNzY4MzgyODU1LCJleHAiOjE3Njg0NjkyNTV9.WaxanyefzbsAbvSeBn5-fnsP0YGoU_lzMShC7TEa8zs
+
+### Get Profile
+GET http://localhost:8000/api/v1/restaurant/profile
+Authorization: Bearer {{token}}
+
+
+### Update Profile
+PATCH http://localhost:8000/api/v1/restaurant/profile
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Le Petit Bistro 2",
+    "ownerName": "Isabelle Dupont",
+    "foodTypes": ["French", "Seafood"],
+    "address": "Rue de la Roquette",
+    "phone": "01 45 67 89 10"
+}
+
+### Update Service Availability
+PATCH http://localhost:8000/api/v1/restaurant/profile/service-availability
+Authorization: Bearer {{token}}
+
+### Update Cover Images
+PATCH http://localhost:8000/api/v1/restaurant/profile/cover-images
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=limit
+
+--limit
+content-disposition: form-data; name="images"; filename="img_1.jpg"
+content-type: image/jpeg
+
+< ./images/img_1.jpg
+
+--limit
+content-disposition: form-data; name="images"; filename="img_2.jpg"
+content-type: image/jpeg
+
+< ./images/img_2.jpg
+
+--limit--
+
+### Add Food
+POST http://localhost:8000/api/v1/restaurant/food
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=limit
+
+--limit
+content-disposition: form-data; name="data"
+
+{"name":"Pizza Margherita","description":"Pizza with tomato, mozzarella and basil","category":"Pizza","foodType":"Italian","price":10.99,"readyTime":10}
+--limit--
+
+
+### Find Restaurants
+GET http://localhost:8000/api/v1/shopping/restaurants?postalcode=75016&topRated=true
+
+### Find Restaurant By ID
+GET http://localhost:8000/api/v1/shopping/restaurants/{{restaurantId}}
+
+### Find Food
+GET http://localhost:8000/api/v1/shopping/food?readyIn=30&name=Sign&postalcode=75016
